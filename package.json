@@ -1,0 +1,83 @@
+{
+  "name": "auto-dev-agent",
+  "displayName": "Auto Dev Agent",
+  "description": "Give a task; any AI model writes the code, then it is committed and pushed to GitHub.",
+  "version": "1.0.1",
+  "publisher": "local",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "main": "./extension.js",
+  "activationEvents": [],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "autodev.setKey",
+        "title": "Auto Dev: Set AI Model and API Key"
+      },
+      {
+        "command": "autodev.start",
+        "title": "Auto Dev: Start Task"
+      },
+      {
+        "command": "autodev.stop",
+        "title": "Auto Dev: Stop"
+      }
+    ],
+    "configuration": {
+      "title": "Auto Dev Agent",
+      "properties": {
+        "autodev.provider": {
+          "type": "string",
+          "enum": [
+            "gemini",
+            "claude",
+            "openai",
+            "nemotron",
+            "custom"
+          ],
+          "default": "gemini",
+          "scope": "application"
+        },
+        "autodev.model": {
+          "type": "string",
+          "default": "",
+          "scope": "application",
+          "description": "Model ID for the chosen provider."
+        },
+        "autodev.customBaseUrl": {
+          "type": "string",
+          "default": "",
+          "scope": "application",
+          "description": "For \"custom\": an OpenAI-compatible address, e.g. https://openrouter.ai/api/v1"
+        },
+        "autodev.branch": {
+          "type": "string",
+          "default": "main",
+          "description": "Branch the agent commits to."
+        },
+        "autodev.maxSteps": {
+          "type": "number",
+          "default": 15,
+          "minimum": 1,
+          "description": "Most tasks done in one run."
+        },
+        "autodev.minutesBetweenSteps": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0
+        },
+        "autodev.autoPush": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    }
+  }
+}
