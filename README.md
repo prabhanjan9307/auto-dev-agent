@@ -28,7 +28,7 @@ and free tiers have limits.
 **Never put your key in a file, a commit or a screenshot.**
 
 ## 3. Install the extension
-1. Download the `.vsix` file from this repository's **Releases** page.
+1. Download the `.vsix` file from this repository's **Releases** page-->auto-dev-agent-1.0.1.vsix
 2. In VS Code press `Ctrl+Shift+P` (`Cmd+Shift+P` on Mac).
 3. Choose **Extensions: Install from VSIX** and pick the file.
 
